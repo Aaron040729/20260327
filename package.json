@@ -1,0 +1,12 @@
+{
+  "name": "my-resume-project",
+  "version": "1.0.0",
+  "description": "個人履歷表專案",
+  "main": "index.html",
+  "scripts": {
+    "start": "live-server"
+  },
+  "devDependencies": {
+    "live-server": "^1.2.1"
+  }
+}

@@ -1,0 +1,160 @@
+* {
+    box-sizing: border-box;
+    font-family: "Microsoft JhengHei", sans-serif;
+}
+
+body {
+    background-color: #f1f8e9; /* 極淺的萊姆綠背景 */
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 50px;
+}
+
+.resume {
+    display: flex;
+    max-width: 1000px;
+    background-color: #fff;
+    box-shadow: 0 0 20px rgba(0,0,0,0.1);
+}
+
+.left {
+    flex: 2;
+    background-color: #4dd0e1; /* 沁涼蘇打藍 */
+    color: #fff;
+    padding: 40px;
+}
+
+.right {
+    flex: 1;
+    padding: 40px;
+    background-color: #fff; /* 純白背景增加清爽感 */
+    color: #333;
+}
+
+/* 專業技能 4項一排 */
+.list-skill {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    list-style: none;
+    padding: 0;
+}
+
+.skill-item {
+    text-align: center;
+    font-size: 12px;
+    position: relative;
+}
+
+.skill-item canvas {
+    width: 60px;
+    height: 60px;
+    display: block;
+    margin: 0 auto 10px;
+}
+
+/* 程式技能 長條型 */
+.listProgram {
+    list-style: none;
+    padding: 0;
+}
+
+.listProgram li {
+    display: flex;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.listProgram span {
+    width: 100px;
+    font-size: 14px;
+}
+
+.listProgram .bar {
+    flex: 1;
+    height: 8px;
+    background-color: #444;
+    position: relative;
+    border-radius: 4px;
+}
+
+.listProgram .bar::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 100%;
+    width: var(--w, 0%);
+    background-color: #fff176; /* 檸檬黃進度條 */
+    border-radius: 4px;
+    transition: 1s;
+}
+
+/* 右側樣式 */
+.right h1 { margin-top: 0; }
+.right hr { border: none; border-top: 2px solid #fff176; margin: 20px 0; }
+.btns { margin-top: 30px; }
+.btn {
+    display: inline-block;
+    padding: 8px 20px;
+    border: 1px solid #00acc1;
+    text-decoration: none;
+    color: #00acc1;
+    margin-right: 10px;
+    transition: 0.3s;
+}
+.btn:hover {
+    background-color: #00acc1;
+    color: #fff;
+}
+
+.title { color: #fff176; margin-bottom: 5px; }
+.subtitle { margin-top: 0; border-bottom: 1px solid #444; padding-bottom: 10px; }
+
+/* 優化右側標題與列表樣式 */
+.right .block h4 {
+    color: #7cb342; /* 萊姆綠副標題 */
+    letter-spacing: 1px;
+    margin-bottom: 5px;
+    font-weight: 500;
+}
+
+.right .block h2 {
+    color: #00838f; /* 深蘇打藍主標題 */
+    margin-top: 0;
+    border-bottom: 2px solid #ddd;
+    padding-bottom: 10px;
+}
+
+.right ul {
+    list-style: none; /* 移除預設圓點 */
+    padding-left: 20px;
+}
+
+.right ul li {
+    position: relative;
+    margin-bottom: 8px;
+}
+
+/* 自定義美化圓點 */
+.right ul li::before {
+    content: "";
+    position: absolute;
+    left: -18px;
+    top: 8px;
+    width: 6px;
+    height: 6px;
+    background-color: #cddc39; /* 亮萊姆色圓點 */
+    border-radius: 50%;
+}
+
+.right .listExperience > li.year::before {
+    display: none; /* 隱藏年份標題前的點 */
+}
+
+.right .listExperience .year {
+    font-weight: bold;
+    color: #2c3e50;
+    margin-top: 15px;
+}
